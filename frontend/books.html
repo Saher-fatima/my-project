@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookCraft - Create Book</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar (same as index.html) -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>BookCraft</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="books.html">
+                            <i class="fas fa-pen-fancy"></i>
+                            <span>Create Book</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="library.html">
+                            <i class="fas fa-book"></i>
+                            <span>Library</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="profile.html">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="contact.html">
+                            <i class="fas fa-envelope"></i>
+                            <span>Contact</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="theme-toggle">
+                <i class="fas fa-moon"></i>
+                <span>Dark Mode</span>
+                <label class="switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="User">
+                    <span>John Doe</span>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <h1>Create New Book</h1>
+                
+                <div class="book-creation-form">
+                    <div class="form-group">
+                        <label for="book-title">Book Title</label>
+                        <input type="text" id="book-title" placeholder="Enter book title">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="book-description">Description</label>
+                        <textarea id="book-description" placeholder="Enter book description"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="book-genre">Genre</label>
+                            <select id="book-genre">
+                                <option value="">Select genre</option>
+                                <option value="fiction">Fiction</option>
+                                <option value="fantasy">Fantasy</option>
+                                <option value="mystery">Mystery</option>
+                                <option value="romance">Romance</option>
+                                <option value="sci-fi">Science Fiction</option>
+                                <option value="non-fiction">Non-Fiction</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="book-language">Language</label>
+                            <select id="book-language">
+                                <option value="">Select language</option>
+                                <option value="english">English</option>
+                                <option value="spanish">Spanish</option>
+                                <option value="french">French</option>
+                                <option value="german">German</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="book-cover">Cover Image</label>
+                        <div class="cover-upload">
+                            <div class="cover-preview">
+                                <i class="fas fa-image"></i>
+                                <span>No cover selected</span>
+                            </div>
+                            <input type="file" id="book-cover" accept="image/*">
+                            <label for="book-cover" class="upload-btn">Choose Cover</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-primary">Save Draft</button>
+                        <button class="btn btn-success">Publish Book</button>
+                    </div>
+                </div>
+                
+                <div class="chapter-management">
+                    <h2>Chapters</h2>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-plus"></i> Add Chapter
+                    </button>
+                    
+                    <div class="chapter-list">
+                        <div class="chapter-item">
+                            <div class="chapter-info">
+                                <span class="chapter-number">1</span>
+                                <span class="chapter-title">The Beginning</span>
+                            </div>
+                            <div class="chapter-actions">
+                                <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                        <div class="chapter-item">
+                            <div class="chapter-info">
+                                <span class="chapter-number">2</span>
+                                <span class="chapter-title">The Journey</span>
+                            </div>
+                            <div class="chapter-actions">
+                                <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

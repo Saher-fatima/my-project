@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Haven - Library</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2><i class="fas fa-book-open"></i> <span>The Infinite BookShelf</span></h2>
+      
+      <nav class="nav">
+        <a href="dashboard.html" class="nav-link">
+          <i class="fas fa-home"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="library.html" class="nav-link">
+          <i class="fas fa-book"></i>
+          <span>Library</span>
+        </a>
+        <a href="profile.html" class="nav-link">
+          <i class="fas fa-user"></i>
+          <span>Profile</span>
+        </a>
+        <a href="contact.html" class="nav-link">
+          <i class="fas fa-envelope"></i>
+          <span>Contact</span>
+        </a>
+        <a href="login.html" class="nav-link">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </a>
+      </nav>
+      
+      <div class="theme-toggle">
+        <i class="fas fa-moon"></i>
+        <span>Dark Mode</span>
+        <label class="switch">
+          <input type="checkbox" id="theme-toggle">
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </aside>
+
+    <main class="main">
+      <h1>My Library</h1>
+      
+      <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="book-search" placeholder="Search books...">
+      </div>
+
+     <!-- Inside <main class="main"> -->
+      <h2>Fiction</h2>
+      <div class="book-grid" id="fiction-books"></div>
+      
+      <h2>Academics</h2>
+      <div class="book-grid" id="academics-books"></div>
+      
+      <h2>News Articles</h2>
+      <div class="book-grid" id="news-article-books"></div>
+      
+
+<!-- At the end of body -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    fetch('/api/books')
+      .then(res => res.json())
+      .then(books => {
+        books.forEach(book => {
+          const card = document.createElement('div');
+          card.classList.add('book-card');
+  
+          // Always access the file via the backend (not local file path)
+          const fileName = book.pdfPath.split(/[/\\]/).pop(); // handle both \ and /
+          const pdfUrl = `/uploads/${fileName}`; // fixed URL
+  
+          card.innerHTML = `
+            <h3>${book.title}</h3>
+            <p>${book.author}</p>
+            <div class="book-actions">
+              <a href="${pdfUrl}" target="_blank" class="btn-edit">
+                <i class="fas fa-book-open"></i> Read
+              </a>
+            </div>
+          `;
+  
+          // Normalize and append based on category
+          const category = book.category?.toLowerCase();
+  
+          if (category === 'fiction') {
+            document.getElementById('fiction-books')?.appendChild(card);
+          } else if (category === 'academics') {
+            document.getElementById('academics-books')?.appendChild(card);
+          } else if (category === 'news articles') {
+            document.getElementById('news-article-books')?.appendChild(card);
+          }
+        });
+      })
+      .catch(err => console.error('Error fetching books:', err));
+  });
+  </script>
+  
+
+    </main>
+  </div>
+
+  <div class="reminder">
+    <i class="fas fa-clock"></i>
+    <span>You've been reading for a while. Take a break!</span>
+  </div>
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>
